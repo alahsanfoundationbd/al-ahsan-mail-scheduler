@@ -234,7 +234,7 @@ export const startGmailConnection = createServerFn({ method: "POST" })
     const origin = forwardedHost && /^[a-zA-Z0-9.-]+(?::\d+)?$/u.test(forwardedHost)
       ? `https://${forwardedHost}`
       : requestUrl.origin;
-    const returnUrl = new URL("/api/oauth/google/return", origin).toString();
+    const returnUrl = new URL("/gmail/callback", origin).toString();
     const { authorizationUrl } = await authorizeGmailForUser({
       appUserId: context.userId,
       returnUrl,

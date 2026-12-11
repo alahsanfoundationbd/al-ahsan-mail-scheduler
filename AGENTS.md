@@ -28,3 +28,8 @@ use the editor.
   own key and store it in Secrets.
 - **Secrets.** Lovable manages them. Do not put secret values in the repo.
 <!-- LOVABLE:END -->
+
+## Project architecture
+
+- Scheduled Gmail delivery is implemented with TanStack Start server functions and authenticated public cron routes; per-user Gmail connection handles are encrypted in Cloud storage and only accessed by trusted server code, so credentials never enter the browser.
+- Mail plans, delivery records, and activity history live in owner-scoped Cloud tables; a database function atomically claims due plan occurrences and enforces a unique delivery slot, preventing overlapping scheduler runs from creating duplicate queue rows.

@@ -1,4 +1,4 @@
-- [ ] Build Bengali Al-Ahsan Mail dashboard, schedule form, plan list, Gmail status, activity log.
-- [ ] Add password-based admin login without a separate profile table.
-- [ ] Connect Gmail and implement secure, persistent scheduled sending with retries and duplicate prevention.
-- [ ] Verify configured integrations, app flows, mobile layout, and tests; report what is operational and remaining setup.
+- [ ] Build Bengali Al-Ahsan Mail dashboard, schedule form, plan list, Gmail status, and activity log. Blocked: credits ran out before the interface and scheduler endpoint were implemented.
+- [ ] Add password-based admin login without a separate profile table. Blocked: credits ran out before the login screen was implemented.
+- [ ] Connect Gmail and implement secure, persistent scheduled sending with retries and duplicate prevention. Blocked: database and encrypted connection storage are prepared, but OAuth callback and dispatch endpoint are unfinished.
+- [x] Add owner-scoped Cloud storage, encrypted Gmail connection keys, and Dhaka-time parsing tests.

@@ -14,13 +14,199 @@ export type Database = {
   }
   public: {
     Tables: {
-      [_ in never]: never
+      activity_logs: {
+        Row: {
+          created_at: string
+          details: NonNullable<Json>
+          event_type: string
+          id: string
+          message: string
+          user_id: string
+        }
+        ComputedFields: never
+        Insert: {
+          created_at?: string
+          details?: NonNullable<Json>
+          event_type: string
+          id?: string
+          message: string
+          user_id?: string
+        }
+        Update: {
+          created_at?: string
+          details?: NonNullable<Json>
+          event_type?: string
+          id?: string
+          message?: string
+          user_id?: string
+        }
+        Relationships: []
+      }
+      app_user_connections: {
+        Row: {
+          connection_key_ciphertext: string
+          connector_id: string
+          created_at: string
+          id: string
+          updated_at: string
+          user_id: string
+        }
+        ComputedFields: never
+        Insert: {
+          connection_key_ciphertext: string
+          connector_id: string
+          created_at?: string
+          id?: string
+          updated_at?: string
+          user_id: string
+        }
+        Update: {
+          connection_key_ciphertext?: string
+          connector_id?: string
+          created_at?: string
+          id?: string
+          updated_at?: string
+          user_id?: string
+        }
+        Relationships: []
+      }
+      email_deliveries: {
+        Row: {
+          attempts: number
+          created_at: string
+          id: string
+          last_error: string | null
+          message_body: string
+          message_id: string
+          next_attempt_at: string
+          occurrence_number: number
+          plan_id: string
+          recipient_email: string
+          schedule_version: number
+          sending_started_at: string | null
+          sent_at: string | null
+          status: string
+          subject: string
+          updated_at: string
+          user_id: string
+        }
+        ComputedFields: never
+        Insert: {
+          attempts?: number
+          created_at?: string
+          id?: string
+          last_error?: string | null
+          message_body: string
+          message_id: string
+          next_attempt_at?: string
+          occurrence_number: number
+          plan_id: string
+          recipient_email: string
+          schedule_version: number
+          sending_started_at?: string | null
+          sent_at?: string | null
+          status?: string
+          subject: string
+          updated_at?: string
+          user_id: string
+        }
+        Update: {
+          attempts?: number
+          created_at?: string
+          id?: string
+          last_error?: string | null
+          message_body?: string
+          message_id?: string
+          next_attempt_at?: string
+          occurrence_number?: number
+          plan_id?: string
+          recipient_email?: string
+          schedule_version?: number
+          sending_started_at?: string | null
+          sent_at?: string | null
+          status?: string
+          subject?: string
+          updated_at?: string
+          user_id?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: "email_deliveries_plan_id_fkey"
+            columns: ["plan_id"]
+            isOneToOne: false
+            referencedRelation: "email_plans"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
+      email_plans: {
+        Row: {
+          completed_occurrences: number
+          created_at: string
+          end_at: string | null
+          frequency: string
+          id: string
+          max_occurrences: number | null
+          message_body: string
+          name: string
+          next_send_at: string | null
+          recipients: string[]
+          schedule_version: number
+          scheduled_at: string
+          status: string
+          subject: string
+          updated_at: string
+          user_id: string
+        }
+        ComputedFields: never
+        Insert: {
+          completed_occurrences?: number
+          created_at?: string
+          end_at?: string | null
+          frequency: string
+          id?: string
+          max_occurrences?: number | null
+          message_body: string
+          name: string
+          next_send_at?: string | null
+          recipients: string[]
+          schedule_version?: number
+          scheduled_at: string
+          status?: string
+          subject: string
+          updated_at?: string
+          user_id?: string
+        }
+        Update: {
+          completed_occurrences?: number
+          created_at?: string
+          end_at?: string | null
+          frequency?: string
+          id?: string
+          max_occurrences?: number | null
+          message_body?: string
+          name?: string
+          next_send_at?: string | null
+          recipients?: string[]
+          schedule_version?: number
+          scheduled_at?: string
+          status?: string
+          subject?: string
+          updated_at?: string
+          user_id?: string
+        }
+        Relationships: []
+      }
     }
     Views: {
       [_ in never]: never
     }
     Functions: {
-      [_ in never]: never
+      claim_due_email_plans: { Args: { p_limit?: number }; Returns: number }
+      retry_failed_email_deliveries: {
+        Args: { p_plan_id: string }
+        Returns: number
+      }
     }
     Enums: {
       [_ in never]: never

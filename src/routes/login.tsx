@@ -1,4 +1,4 @@
-import { createFileRoute, useNavigate } from "@tanstack/react-router";
+import { createFileRoute, Link, useNavigate } from "@tanstack/react-router";
 import { Mail } from "lucide-react";
 import { useEffect, useState, type FormEvent } from "react";
 
@@ -82,6 +82,11 @@ function LoginPage() {
               {loading ? "অপেক্ষা করুন…" : "লগইন করুন"}
             </Button>
           </form>
+          <p className="mt-4 text-center text-sm">
+            <Link to="/forgot-password" className="text-primary hover:underline">
+              পাসওয়ার্ড ভুলে গেছেন?
+            </Link>
+          </p>
         </CardContent>
       </Card>
     </div>

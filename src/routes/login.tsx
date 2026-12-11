@@ -82,11 +82,19 @@ function LoginPage() {
               {loading ? "অপেক্ষা করুন…" : "লগইন করুন"}
             </Button>
           </form>
-          <p className="mt-4 text-center text-sm">
-            <Link to="/forgot-password" className="text-primary hover:underline">
-              পাসওয়ার্ড ভুলে গেছেন?
-            </Link>
-          </p>
+          <div className="mt-4 space-y-2 text-center text-sm">
+            <p>
+              <Link to="/forgot-password" className="text-primary hover:underline">
+                পাসওয়ার্ড ভুলে গেছেন?
+              </Link>
+            </p>
+            <p>
+              অ্যাকাউন্ট নেই?{" "}
+              <Link to="/signup" className="font-medium text-primary hover:underline">
+                নতুন অ্যাকাউন্ট খুলুন
+              </Link>
+            </p>
+          </div>
         </CardContent>
       </Card>
     </div>

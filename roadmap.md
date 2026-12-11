@@ -1,0 +1,4 @@
+- [ ] Build Bengali Al-Ahsan Mail dashboard, schedule form, plan list, Gmail status, activity log.
+- [ ] Add password-based admin login without a separate profile table.
+- [ ] Connect Gmail and implement secure, persistent scheduled sending with retries and duplicate prevention.
+- [ ] Verify configured integrations, app flows, mobile layout, and tests; report what is operational and remaining setup.

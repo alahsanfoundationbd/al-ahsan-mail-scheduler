@@ -9,50 +9,226 @@
 // Additionally, you should also exclude this file from your linter and/or formatter to prevent it from being checked or modified.
 
 import { Route as rootRouteImport } from './routes/__root'
-import { Route as IndexRouteImport } from './routes/index'
+import { Route as AppRouteImport } from './routes/_app'
+import { Route as LoginRouteImport } from './routes/login'
+import { Route as AppIndexRouteImport } from './routes/_app/index'
+import { Route as AppActivityRouteImport } from './routes/_app/activity'
+import { Route as AppGmailRouteImport } from './routes/_app/gmail'
+import { Route as AppNewRouteImport } from './routes/_app/new'
+import { Route as AppPlansRouteImport } from './routes/_app/plans'
+import { Route as AppGmailCallbackRouteImport } from './routes/_app/gmail_.callback'
+import { Route as ApiPublicCronDispatchMailRouteImport } from './routes/api/public/cron/dispatch-mail'
 
-const IndexRoute = IndexRouteImport.update({
-  id: '/',
-  path: '/',
+const AppRoute = AppRouteImport.update({
+  id: '/_app',
   getParentRoute: () => rootRouteImport,
 } as any)
+const LoginRoute = LoginRouteImport.update({
+  id: '/login',
+  path: '/login',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const AppIndexRoute = AppIndexRouteImport.update({
+  id: '/',
+  path: '/',
+  getParentRoute: () => AppRoute,
+} as any)
+const AppActivityRoute = AppActivityRouteImport.update({
+  id: '/activity',
+  path: '/activity',
+  getParentRoute: () => AppRoute,
+} as any)
+const AppGmailRoute = AppGmailRouteImport.update({
+  id: '/gmail',
+  path: '/gmail',
+  getParentRoute: () => AppRoute,
+} as any)
+const AppNewRoute = AppNewRouteImport.update({
+  id: '/new',
+  path: '/new',
+  getParentRoute: () => AppRoute,
+} as any)
+const AppPlansRoute = AppPlansRouteImport.update({
+  id: '/plans',
+  path: '/plans',
+  getParentRoute: () => AppRoute,
+} as any)
+const AppGmailCallbackRoute = AppGmailCallbackRouteImport.update({
+  id: '/gmail_/callback',
+  path: '/gmail/callback',
+  getParentRoute: () => AppRoute,
+} as any)
+const ApiPublicCronDispatchMailRoute =
+  ApiPublicCronDispatchMailRouteImport.update({
+    id: '/api/public/cron/dispatch-mail',
+    path: '/api/public/cron/dispatch-mail',
+    getParentRoute: () => rootRouteImport,
+  } as any)
 
 export interface FileRoutesByFullPath {
-  '/': typeof IndexRoute
+  '/': typeof AppIndexRoute
+  '/login': typeof LoginRoute
+  '/activity': typeof AppActivityRoute
+  '/gmail': typeof AppGmailRoute
+  '/new': typeof AppNewRoute
+  '/plans': typeof AppPlansRoute
+  '/gmail/callback': typeof AppGmailCallbackRoute
+  '/api/public/cron/dispatch-mail': typeof ApiPublicCronDispatchMailRoute
 }
 export interface FileRoutesByTo {
-  '/': typeof IndexRoute
+  '/login': typeof LoginRoute
+  '/activity': typeof AppActivityRoute
+  '/gmail': typeof AppGmailRoute
+  '/new': typeof AppNewRoute
+  '/plans': typeof AppPlansRoute
+  '/': typeof AppIndexRoute
+  '/gmail/callback': typeof AppGmailCallbackRoute
+  '/api/public/cron/dispatch-mail': typeof ApiPublicCronDispatchMailRoute
 }
 export interface FileRoutesById {
   __root__: typeof rootRouteImport
-  '/': typeof IndexRoute
+  '/_app': typeof AppRouteWithChildren
+  '/login': typeof LoginRoute
+  '/_app/activity': typeof AppActivityRoute
+  '/_app/gmail': typeof AppGmailRoute
+  '/_app/new': typeof AppNewRoute
+  '/_app/plans': typeof AppPlansRoute
+  '/_app/': typeof AppIndexRoute
+  '/_app/gmail_/callback': typeof AppGmailCallbackRoute
+  '/api/public/cron/dispatch-mail': typeof ApiPublicCronDispatchMailRoute
 }
 export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
-  fullPaths: '/'
+  fullPaths:
+    | '/'
+    | '/login'
+    | '/activity'
+    | '/gmail'
+    | '/new'
+    | '/plans'
+    | '/gmail/callback'
+    | '/api/public/cron/dispatch-mail'
   fileRoutesByTo: FileRoutesByTo
-  to: '/'
-  id: '__root__' | '/'
+  to:
+    | '/login'
+    | '/activity'
+    | '/gmail'
+    | '/new'
+    | '/plans'
+    | '/'
+    | '/gmail/callback'
+    | '/api/public/cron/dispatch-mail'
+  id:
+    | '__root__'
+    | '/_app'
+    | '/login'
+    | '/_app/activity'
+    | '/_app/gmail'
+    | '/_app/new'
+    | '/_app/plans'
+    | '/_app/'
+    | '/_app/gmail_/callback'
+    | '/api/public/cron/dispatch-mail'
   fileRoutesById: FileRoutesById
 }
 export interface RootRouteChildren {
-  IndexRoute: typeof IndexRoute
+  AppRoute: typeof AppRouteWithChildren
+  LoginRoute: typeof LoginRoute
+  ApiPublicCronDispatchMailRoute: typeof ApiPublicCronDispatchMailRoute
 }
 
 declare module '@tanstack/react-router' {
   interface FileRoutesByPath {
-    '/': {
-      id: '/'
+    '/_app': {
+      id: '/_app'
+      path: ''
+      fullPath: '/'
+      preLoaderRoute: typeof AppRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/login': {
+      id: '/login'
+      path: '/login'
+      fullPath: '/login'
+      preLoaderRoute: typeof LoginRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/_app/': {
+      id: '/_app/'
       path: '/'
       fullPath: '/'
-      preLoaderRoute: typeof IndexRouteImport
+      preLoaderRoute: typeof AppIndexRouteImport
+      parentRoute: typeof AppRoute
+    }
+    '/_app/activity': {
+      id: '/_app/activity'
+      path: '/activity'
+      fullPath: '/activity'
+      preLoaderRoute: typeof AppActivityRouteImport
+      parentRoute: typeof AppRoute
+    }
+    '/_app/gmail': {
+      id: '/_app/gmail'
+      path: '/gmail'
+      fullPath: '/gmail'
+      preLoaderRoute: typeof AppGmailRouteImport
+      parentRoute: typeof AppRoute
+    }
+    '/_app/new': {
+      id: '/_app/new'
+      path: '/new'
+      fullPath: '/new'
+      preLoaderRoute: typeof AppNewRouteImport
+      parentRoute: typeof AppRoute
+    }
+    '/_app/plans': {
+      id: '/_app/plans'
+      path: '/plans'
+      fullPath: '/plans'
+      preLoaderRoute: typeof AppPlansRouteImport
+      parentRoute: typeof AppRoute
+    }
+    '/_app/gmail_/callback': {
+      id: '/_app/gmail_/callback'
+      path: '/gmail/callback'
+      fullPath: '/gmail/callback'
+      preLoaderRoute: typeof AppGmailCallbackRouteImport
+      parentRoute: typeof AppRoute
+    }
+    '/api/public/cron/dispatch-mail': {
+      id: '/api/public/cron/dispatch-mail'
+      path: '/api/public/cron/dispatch-mail'
+      fullPath: '/api/public/cron/dispatch-mail'
+      preLoaderRoute: typeof ApiPublicCronDispatchMailRouteImport
       parentRoute: typeof rootRouteImport
     }
   }
 }
 
+interface AppRouteChildren {
+  AppActivityRoute: typeof AppActivityRoute
+  AppGmailRoute: typeof AppGmailRoute
+  AppNewRoute: typeof AppNewRoute
+  AppPlansRoute: typeof AppPlansRoute
+  AppIndexRoute: typeof AppIndexRoute
+  AppGmailCallbackRoute: typeof AppGmailCallbackRoute
+}
+
+const AppRouteChildren: AppRouteChildren = {
+  AppActivityRoute: AppActivityRoute,
+  AppGmailRoute: AppGmailRoute,
+  AppNewRoute: AppNewRoute,
+  AppPlansRoute: AppPlansRoute,
+  AppIndexRoute: AppIndexRoute,
+  AppGmailCallbackRoute: AppGmailCallbackRoute,
+}
+
+const AppRouteWithChildren = AppRoute._addFileChildren(AppRouteChildren)
+
 const rootRouteChildren: RootRouteChildren = {
-  IndexRoute: IndexRoute,
+  AppRoute: AppRouteWithChildren,
+  LoginRoute: LoginRoute,
+  ApiPublicCronDispatchMailRoute: ApiPublicCronDispatchMailRoute,
 }
 export const routeTree = rootRouteImport
   ._addFileChildren(rootRouteChildren)
